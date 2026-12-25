@@ -24,7 +24,8 @@ classifiers = [
 
 [tool.poetry]
 packages = [
-    { include = "wa_rpa.py" }
+    { include = "wa_rpa" },
+    { include = "authWA.py" }
 ]
 
 
