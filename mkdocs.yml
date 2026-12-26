@@ -1,6 +1,9 @@
-site_name: AuthWA
-repo_url: https://github.com/foxtec198/AuthWA
-repo_name: Guilherme Breve/AuthWA
+site_name: wa_rpa
+repo_url: https://github.com/ghostlagado/AuthWA
+repo_name: ghostlagado/AuthWA
+
+nav:
+  - Manual: index.md
 edit_uri: tree/main/
 
 theme:

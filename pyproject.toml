@@ -1,7 +1,7 @@
 [project]
 name = "wa_rpa"
-version = "26.8.5"
-description = "Automações WhatsApp - Versão atualizada do AuthWA"
+version = "26.12.26"
+description = "Automação de WhatsApp Desktop em Python. Pacote publicado como wa_rpa."
 readme = "README.md"
 
 authors = [
@@ -9,6 +9,18 @@ authors = [
 ]
 
 requires-python = ">=3.9,<4.0"
+
+dependencies = [
+    "pyautogui",
+    "pyperclip",
+    "ctpaperclip",
+    "pandas",
+    "dataframe-image",
+    "sqlalchemy",
+    "pillow",
+    "pyodbc",
+    "matplotlib",
+]
 
 classifiers = [
     "Programming Language :: Python :: 3.11",
@@ -20,6 +32,7 @@ classifiers = [
 
 [project.urls]
 "Documentação" = "https://authwa.readthedocs.io"
+"Repositório" = "https://github.com/ghostlagado/AuthWA"
 
 
 [tool.poetry]
