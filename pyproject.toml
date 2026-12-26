@@ -1,6 +1,6 @@
 [project]
 name = "wa_rpa"
-version = "26.12.26"
+version = "26.12.26.4"
 description = "Automação de WhatsApp Desktop em Python. Pacote publicado como wa_rpa."
 readme = "README.md"
 
