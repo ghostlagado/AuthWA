@@ -8,7 +8,7 @@ from os import system, makedirs # Terminal e pastas
 from sqlalchemy import create_engine # Conexao SQL
 from urllib.parse import quote_plus # Escapa usuario e senha na URL
 from PIL import Image # Montagem da imagem com logo
-from .config import DBs, MSSQL, DIST_DIR
+from .config import DBs, MSSQL, DIST_DIR, DB_SERVER, DB_NAME, DB_UID, DB_PWD, DB_DRIVER, DB_TRUST_CERT
 
 pg.PAUSE = 1 # Pausa entre acoes do pyautogui
 pg.FAILSAFE = False
@@ -49,12 +49,22 @@ class WA:
         try: makedirs(DIST_DIR, exist_ok=True) # Pasta das imagens geradas
         except OSError: ...
 
-    def sql_connection(self, uid=None, pwd=None, server=None, database=None, bd=DBs[0]):
+    def sql_connection(self, uid=None, pwd=None, server=None, database=None, bd=DBs[0], driver=None, trust_cert=None):
+        """Conecta ao banco. Sem credenciais usa DB_* do ambiente (.env)."""
+        uid = uid or DB_UID
+        pwd = pwd or DB_PWD
+        server = server or DB_SERVER
+        database = database or DB_NAME
+        driver = driver or DB_DRIVER
+        trust_cert = (trust_cert or DB_TRUST_CERT or "no")
+        if bd == "MSSQL":
+            if not all([uid, pwd, server, database]):
+                raise RuntimeError("Defina DB_UID, DB_PWD, DB_SERVER e DB_NAME no ambiente para MSSQL")
         if uid: uid = quote_plus(uid)
         if pwd: pwd = quote_plus(pwd)
         if server: server = quote_plus(server)
         if database: database = quote_plus(database)
-        if bd == "MSSQL": url = f"mssql://{uid}:{pwd}@{server}/{database}?driver={quote_plus(MSSQL[0])}&&TrustServerCertificate=yes"
+        if bd == "MSSQL": url = f"mssql://{uid}:{pwd}@{server}/{database}?driver={quote_plus(driver)}&TrustServerCertificate={quote_plus(trust_cert)}"
         if bd == "PSSQL": url = f"postgresql+psycopg2://{uid}:{pwd}@{server}/{database}"
         if bd == "MySQL": url = f"mysql://{uid}:{pwd}@{server}/{database}"
         if bd == "SQLITE": url = f"sqlite:///{database}"

@@ -85,7 +85,7 @@ A conexão usa SQLAlchemy. Bancos aceitos em `bd`:
 
 | `bd` | Banco | URL gerada |
 | --- | --- | --- |
-| `MSSQL` | SQL Server | ODBC Driver 18, com `TrustServerCertificate=yes` |
+| `MSSQL` | SQL Server | ODBC Driver 18; `TrustServerCertificate` vem de `DB_TRUST_CERT` (default `no`) |
 | `SQLITE` | SQLite | arquivo local |
 | `MySQL` | MySQL | `mysql://` |
 | `PSSQL` | PostgreSQL | `postgresql+psycopg2://` |

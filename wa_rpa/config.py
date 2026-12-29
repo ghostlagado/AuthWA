@@ -21,6 +21,14 @@ carregar_env()
 DBs = ["MSSQL", "SQLITE", "MySQL", "PSSQL"] # Bancos aceitos pelo sql_connection
 MSSQL = ["ODBC Driver 18 for SQL Server"] # Driver padrao do SQL Server
 
+# Banco (env)
+DB_SERVER = cfg("DB_SERVER")
+DB_NAME = cfg("DB_NAME")
+DB_UID = cfg("DB_UID")
+DB_PWD = cfg("DB_PWD")
+DB_DRIVER = cfg("DB_DRIVER", MSSQL[0])
+DB_TRUST_CERT = cfg("DB_TRUST_CERT", "no") # "yes" so em ambientes confiaveis
+
 SMTP_HOST = cfg("SMTP_HOST", "smtp.gmail.com")
 SMTP_PORT = int(cfg("SMTP_PORT", "587"))
 SMTP_EMAIL = cfg("SMTP_EMAIL") # Remetente
